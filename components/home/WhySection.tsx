@@ -46,7 +46,7 @@ export function WhySection() {
                 <span className="text-4xl font-extrabold md:text-5xl">
                   <Counter value={c.value} prefix={c.prefix} />
                 </span>
-                <span className={cn("text-sm font-semibold", c.tone === "primary" ? "text-white/85" : "text-muted")}>{c.label}</span>
+                <span className={cn("text-sm font-semibold", c.tone === "primary" ? "text-white" : "text-muted")}>{c.label}</span>
               </li>
             ))}
           </ul>

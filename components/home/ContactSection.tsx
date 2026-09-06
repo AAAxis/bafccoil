@@ -61,7 +61,7 @@ export function ContactSection({ title = home.contact.formTitle, text = home.con
                       </span>
                       <div>
                         <h3 className="text-base text-white">{d.title}</h3>
-                        <div className="mt-1 text-[15px] leading-7 text-white/90">
+                        <div className="mt-1 text-[15px] leading-7 text-white">
                           {d.lines.map((l) => (
                             <div key={l}>
                               <Line text={l} />

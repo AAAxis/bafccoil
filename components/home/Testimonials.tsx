@@ -47,7 +47,7 @@ export function Testimonials() {
                         {t.company}
                       </div>
                     </div>
-                    <div className="flex gap-0.5 text-accent" aria-label={`${t.rating} מתוך 5 כוכבים`}>
+                    <div className="flex gap-0.5 text-accent" role="img" aria-label={`${t.rating} מתוך 5 כוכבים`}>
                       {Array.from({ length: 5 }, (_, s) => (
                         <Star key={s} className={cn("size-4", s < t.rating ? "fill-current" : "opacity-30")} aria-hidden />
                       ))}
@@ -66,7 +66,9 @@ export function Testimonials() {
           <ul className="flex gap-2">
             {testimonials.map((t, i) => (
               <li key={t.title}>
-                <button type="button" onClick={() => api?.scrollTo(i)} className={cn("h-2.5 rounded-full transition-all", selected === i ? "w-7 bg-primary" : "w-2.5 bg-sky/60")} aria-label={`המלצה ${i + 1}`} aria-current={selected === i} />
+                <button type="button" onClick={() => api?.scrollTo(i)} className="flex h-6 min-w-6 items-center justify-center" aria-label={`המלצה ${i + 1}`} aria-current={selected === i}>
+                  <span className={cn("block h-2.5 rounded-full transition-all", selected === i ? "w-7 bg-primary" : "w-2.5 bg-sky/60")} />
+                </button>
               </li>
             ))}
           </ul>

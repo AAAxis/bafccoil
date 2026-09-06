@@ -8,7 +8,7 @@
   --color-sky: #7fa4d8;
   --color-ink: #10203a;
   --color-body: #444444;
-  --color-muted: #7a7a7a;
+  --color-muted: #666666; /* 5.7:1 on white (WCAG AA) */
   --color-line: #e6ecf4;
   --color-mist: #f1f6fc;
   --color-tint: #f8f8f8;

@@ -19,7 +19,7 @@ export function CtaStrip() {
             <a href={`tel:${site.phone.tel}`} className="flex items-center gap-3">
               <MessagesSquare className="size-8 opacity-90" aria-hidden />
               <span className="flex flex-col leading-tight">
-                <span className="text-xs text-white/80">{c.label}</span>
+                <span className="text-xs text-white">{c.label}</span>
                 <span className="text-lg font-bold" dir="ltr">
                   {c.phoneDisplay}
                 </span>
