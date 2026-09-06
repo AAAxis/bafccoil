@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand palette (from the original theme CSS) */
+  --color-primary: #1e73be;
+  --color-primary-deep: #155a96;
+  --color-primary-soft: #e3eefa;
+  --color-sky: #7fa4d8;
+  --color-ink: #10203a;
+  --color-body: #444444;
+  --color-muted: #7a7a7a;
+  --color-line: #e6ecf4;
+  --color-mist: #f1f6fc;
+  --color-tint: #f8f8f8;
+  --color-accent: #ffa40e;
+  --color-whatsapp: #25d366;
+
+  --font-sans: var(--font-open-sans), "Open Sans", "Assistant", system-ui, sans-serif;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 12px 40px -18px rgba(16, 32, 58, 0.25);
+  --shadow-lift: 0 24px 60px -24px rgba(30, 115, 190, 0.35);
+
+  --breakpoint-3xl: 1400px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-white text-body font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink font-bold;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 2.875rem); }
+  h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); }
+  h3 { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); }
+  h4 { font-size: 1.125rem; }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[75rem] px-5 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  /* Small blue bar under section titles, as in the original theme */
+  .title-bar::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    margin-top: 0.75rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-sky));
+  }
+  .prose-rtl {
+    @apply text-body leading-8;
+  }
+  .prose-rtl h2 { @apply mt-10 mb-4; }
+  .prose-rtl h3 { @apply mt-8 mb-3; }
+  .prose-rtl h4 { @apply mt-6 mb-2; }
+  .prose-rtl p { @apply my-4; }
+  .prose-rtl ul { @apply my-4 ps-6 list-disc space-y-2; }
+  .prose-rtl ol { @apply my-4 ps-6 list-decimal space-y-2; }
+  .prose-rtl a { @apply text-primary underline underline-offset-4 hover:text-primary-deep; }
+  .prose-rtl strong { @apply text-ink font-semibold; }
 }
+
+/* Hero title reveal (one orchestrated moment on load) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise 0.9s var(--ease-out-expo) both;
+}
+.rise-1 { animation-delay: 0.1s; }
+.rise-2 { animation-delay: 0.25s; }
+.rise-3 { animation-delay: 0.4s; }
+.rise-4 { animation-delay: 0.55s; }
