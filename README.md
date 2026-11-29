@@ -54,7 +54,14 @@ widget, WhatsApp button. IDs live in `content/site.ts`.
 
 ## Deploy
 
-Built for Vercel: all pages are static; the proxy and the contact action are the
-only server code. Set `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` in the
-project environment. Verify the `bafc.co.il` domain in Resend before go-live so
-`CONTACT_FROM` can use it.
+Live on the BAFC Azure VM (51.4.105.75), not Vercel. Host nginx terminates TLS for
+`bafc.co.il` / `www.bafc.co.il` (Let's Encrypt via certbot, auto-renewed) and proxies
+`/` to the Next.js container on `127.0.0.1:3022`. `/accounter/` and `/audit` on the
+same domain are separate apps routed by that nginx config.
+
+Build and run with the `Dockerfile` (Node 22, `pnpm build`, `pnpm start` on port 3000).
+Set `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` as container env. Verify the
+`bafc.co.il` domain in Resend so `CONTACT_FROM` can use it.
+
+`deploy/2026-11-26-accounter/` holds the one-off scripts and nginx snippet used for the
+26 Nov 2026 Accounter cutover. They are a record, already applied; do not re-run them.
