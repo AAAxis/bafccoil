@@ -11,12 +11,14 @@ export const routes = {
   press: "/מדברים-עלינו-ברשת",
   privacy: "/הצהרת-פרטיות",
   accessibility: "/הצהרת-נגישות",
+  accounter: "/accounter/",
   contactForm: "/#home-contact-form",
 } as const;
 
 export type NavItem = { label: string; href?: string; children?: { label: string; href: string }[] };
 
 export const mainNav: NavItem[] = [
+  { label: "Accounter", href: routes.accounter },
   { label: "ראשי", href: routes.home },
   { label: "אודות", href: routes.about },
   { label: "שירותי משרד", href: routes.services },

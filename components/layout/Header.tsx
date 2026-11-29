@@ -72,7 +72,7 @@ export function Header() {
               ) : (
                 <li key={item.href}>
                   <Link
-                    href={item.href!}
+                    href={item.href!} target={item.href === routes.accounter ? "_blank" : undefined} rel={item.href === routes.accounter ? "noopener" : undefined} prefetch={item.href === routes.accounter ? false : undefined}
                     className={cn(
                       "relative py-2 transition hover:text-primary after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-right after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:content-[''] hover:after:scale-x-100",
                       isActive(pathname, item.href) && "text-primary after:scale-x-100",
@@ -130,7 +130,7 @@ export function Header() {
                   </li>
                 ) : (
                   <li key={item.href}>
-                    <Link href={item.href!} className={cn("block rounded-lg px-3 py-2.5 hover:bg-mist", isActive(pathname, item.href) && "bg-mist text-primary")}>
+                    <Link href={item.href!} target={item.href === routes.accounter ? "_blank" : undefined} rel={item.href === routes.accounter ? "noopener" : undefined} prefetch={item.href === routes.accounter ? false : undefined} className={cn("block rounded-lg px-3 py-2.5 hover:bg-mist", isActive(pathname, item.href) && "bg-mist text-primary")}>
                       {item.label}
                     </Link>
                   </li>
